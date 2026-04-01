@@ -1,0 +1,243 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                                                                            ║
+║              REDDIT RESEARCH AGENT - QUICK REFERENCE CARD                 ║
+║                                                                            ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🎯 WHAT IS THIS?
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+An AI agent that searches Reddit for you, collects all the discussions,
+summarizes them, and tells you what people recommend most.
+
+PERFECT FOR: Research supplements, products, advice, reviews, opinions
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+⚡ GETTING STARTED (5 MINUTES)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Step 1: Get Reddit Credentials (2 min)
+  → Go to: https://www.reddit.com/prefs/apps
+  → Click "Create app" (scroll down)
+  → Choose "script" type
+  → Get: Client ID + Client Secret
+
+Step 2: Update .env File (1 min)
+  → Open: .env in your project folder
+  → Add: Your Client ID and Client Secret
+
+Step 3: First Search (1 min)
+  $ python reddit_agent.py "best whey protein"
+
+Step 4: Review Report (1 min)
+  → Beautiful summary printed!
+  → Top recommendations ranked
+  → Sentiment analysis included
+  → Results saved as JSON
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+💻 COMMAND EXAMPLES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+SIMPLE (No options needed):
+  $ python reddit_agent.py "best whey protein"
+
+ADVANCED (With options):
+  $ python cli.py "creatine" -s fitness,bodybuilding -l 10 -o results.json
+
+OPTIONS:
+  -s, --subreddits     Specific subreddits (comma-separated)
+  -l, --limit          Posts per subreddit (default: 5)
+  -j, --json           Output as JSON only
+  -o, --output FILE    Save to specific file
+  -ai, --use-ai        Use AI for smarter summary
+
+QUICK RECIPES:
+
+Search fitness subreddits only:
+  $ python cli.py "supplements" -s fitness,bodybuilding,gym
+
+Get more results:
+  $ python cli.py "protein" -l 20
+
+Save to file:
+  $ python cli.py "best pre-workout" -o research.json
+
+Export raw JSON:
+  $ python cli.py "topic" -j > data.json
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📚 FILE GUIDE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+MUST READ FIRST:
+  📖 START_HERE.md
+  📖 FINAL_SUMMARY.md
+
+THEN EXPLORE:
+  📖 README.md              (Full documentation)
+  📖 SETUP_COMPLETE.md      (Detailed setup)
+  📖 INDEX.md               (File organization)
+
+CODE:
+  🐍 reddit_agent.py        (Main agent)
+  🐍 cli.py                 (Command-line tool)
+  🐍 example_usage.py       (Python examples)
+  🐍 tips_and_tricks.py     (Advanced patterns)
+
+REFERENCE:
+  📝 QUICKSTART.sh          (Command cheat sheet)
+  📝 COMPLETION_CERTIFICATE.txt (Project summary)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🎯 WHAT YOU GET IN OUTPUT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Beautiful Report Shows:
+  📊 Total posts analyzed
+  🏆 Top posts (ranked by upvotes)
+  💡 Common themes (keywords)
+  😊 Sentiment (positive/negative)
+  ⭐ Top recommendations (ranked by mentions!)
+
+Plus:
+  💾 Auto-saved JSON file
+  🎨 Emoji-enhanced formatting
+  📈 Easy to read and share
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔧 TROUBLESHOOTING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ERROR: "Credentials not found"
+  FIX: Edit .env and add REDDIT_CLIENT_ID & REDDIT_CLIENT_SECRET
+
+ERROR: "No posts found"
+  FIX: Try different search term or add specific subreddits with -s
+
+ERROR: "ModuleNotFoundError"
+  FIX: Run: pip install -r requirements.txt
+
+SLOW: Taking too long
+  FIX: Reduce -l limit or specify fewer subreddits
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+💡 USAGE TIPS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+TIP 1: Better searches with specific subreddits
+  Good: python cli.py "protein" -s fitness,bodybuilding
+  Bad:  python reddit_agent.py "protein" (searches all of Reddit)
+
+TIP 2: Compare products by running multiple searches
+  Search "Product A" → get top recommendations
+  Search "Product B" → compare results
+
+TIP 3: Save results for analysis
+  python cli.py "topic" -o myresearch.json
+  Open JSON in Excel/spreadsheet app
+
+TIP 4: Use specific keywords
+  Good: "best whey protein for muscle growth"
+  Bad:  "protein" (too broad)
+
+TIP 5: Check both positive and negative mentions
+  Sentiment analysis shows if opinions are positive/negative
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🚀 ADVANCED USAGE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+USE IN PYTHON:
+  from reddit_agent import RedditResearchAgent
+
+  agent = RedditResearchAgent()
+  results = agent.search_reddit("your query")
+  summary = agent.summarize_results()
+  agent.print_report(summary)
+
+BATCH RESEARCH:
+  for query in ["protein", "creatine", "BCAA"]:
+    agent.search_reddit(query, limit=5)
+    summary = agent.summarize_results()
+    agent.print_report(summary)
+
+WITH AI (Optional):
+  summary = agent.summarize_results(use_ai=True)
+  # Requires ANTHROPIC_API_KEY in .env
+
+See tips_and_tricks.py for more patterns!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📞 QUICK DECISION TREE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+"I want to..."
+
+├─ Get started fast
+│  → Read: START_HERE.md
+│
+├─ Search something quick
+│  → python reddit_agent.py "your query"
+│
+├─ Search specific subreddits
+│  → python cli.py "query" -s fitness,bodybuilding
+│
+├─ Save results
+│  → python cli.py "query" -o results.json
+│
+├─ Use in my Python code
+│  → See: example_usage.py
+│
+└─ Do something advanced
+   → See: tips_and_tricks.py
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✅ PRE-FLIGHT CHECKLIST
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Before first use:
+  ☐ Read START_HERE.md
+  ☐ Get Reddit API credentials
+  ☐ Update .env file with credentials
+  ☐ Run: python reddit_agent.py "test"
+  ☐ See beautiful report!
+
+Ready to research:
+  ☐ Know your search query
+  ☐ Decide on subreddits (optional)
+  ☐ Decide if saving to file (optional)
+  ☐ Run your search!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🎯 YOUR RESEARCH WORKFLOW
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Think of question
+   ↓
+2. Run search with agent
+   ↓
+3. Get beautiful report
+   ↓
+4. See top recommendations
+   ↓
+5. Know what people like most!
+   ↓
+6. (Optional) Save for analysis
+
+Total time: ~1-2 minutes per search
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🎉 YOU'RE READY!
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Your agent is fully set up!
+
+Next: Get credentials → Update .env → Start researching! 🚀
+
+Questions? See START_HERE.md or README.md
+
+Happy researching! 💪
+
+═══════════════════════════════════════════════════════════════════════════════
